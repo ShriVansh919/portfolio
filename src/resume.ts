@@ -5,7 +5,7 @@ const live = (id: string) => projects.find((p) => p.id === id)!;
 export const resume = {
   title: 'Full-Stack Developer',
   summary:
-    'Third-year B.Tech Computer Science student looking for a 2026–27 software engineering internship. I build, test and deploy full-stack web apps and Android apps. Every project below is live, with its code on GitHub.',
+    'Third-year B.Tech Computer Science student open to software engineering internships and full-time roles. I build, test and deploy full-stack web apps and Android apps. Every project below is live, with its code on GitHub.',
   /** The room's printer shows the first two rows. */
   skills: [
     ['Languages', 'TypeScript, JavaScript, Java, Dart, HTML, CSS'],
