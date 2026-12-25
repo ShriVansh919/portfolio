@@ -1,0 +1,87 @@
+/** Every word on the site lives here. To add a project, add an entry to `projects`. */
+export const me = {
+  name: 'Shri Vansh',
+  role: 'Full-stack and Flutter developer',
+  line: 'I build web and Android apps from start to finish.',
+  about: 'Third-year computer science student at GLA University. I learn by building the whole thing.',
+  email: 'shri.vansh_cs24@gla.ac.in',
+  github: 'https://github.com/ShriVansh919',
+  city: 'Kanpur, India',
+  skills: 'TypeScript, React, Next.js, Node, Express, Flutter, MongoDB',
+  learning: 'PostgreSQL and Redis',
+  pdf: '/shri-vansh-resume.pdf',
+};
+
+export type Place = 'me' | 'aero' | 'trip' | 'sky' | 'kisan' | 'note' | 'board' | 'resume' | 'mail';
+/** More spots that are not on the tour. */
+export type Spot = Place | 'tv' | 'nook' | 'snake';
+export interface Project {
+  /** Its spot in the room. Leave it out and the project shows under All work only. */ id?: Place;
+  name: string;
+  kind: string;
+  line: string;
+  stack: string;
+  site?: string;
+  code?: string;
+  /** Woken up as you arrive, because free servers fall asleep. */ wake?: boolean;
+}
+
+export const projects: Project[] = [
+  {
+    id: 'aero',
+    name: 'AeroLink',
+    kind: 'Link shortener',
+    line: 'Paste a long link, get a short one, and watch every click land live.',
+    stack: 'React, TypeScript, Express, MongoDB',
+    site: 'https://aerolink-5t54.onrender.com/',
+    code: 'https://github.com/ShriVansh919/aerolink',
+    wake: true,
+  },
+  {
+    id: 'trip',
+    name: 'TripIntel',
+    kind: 'AI trip planner',
+    line: 'Describe a trip and get a full plan on a 3D globe, with real trains and a budget.',
+    stack: 'Next.js, TypeScript, Three.js, Gemini',
+    site: 'https://tripintel.shrivansh.workers.dev/',
+    code: 'https://github.com/ShriVansh919/tripintel',
+  },
+  {
+    id: 'sky',
+    name: 'SkyCast',
+    kind: 'Weather',
+    line: 'Now, the next hours and the week ahead, with tests behind it.',
+    stack: 'React, TypeScript, TanStack Query, Playwright',
+    site: 'https://shrivansh-skycast.netlify.app/',
+    code: 'https://github.com/ShriVansh919/Weather',
+  },
+  {
+    id: 'kisan',
+    name: 'Kisan Bazaar',
+    kind: 'Android app',
+    line: 'A farm market in your pocket that still opens without a signal.',
+    stack: 'Flutter, Dart, Provider',
+    site: 'https://shrivansh-kisan-bazaar.netlify.app/',
+    code: 'https://github.com/ShriVansh919/Farmer-Marketplace',
+  },
+];
+
+export const next: Project[] = [
+  {
+    id: 'note',
+    name: 'SyncNote',
+    kind: 'Building next',
+    line: 'Notes that several people can write at once.',
+    stack: 'Next.js, WebSockets, Redis, PostgreSQL',
+  },
+  {
+    id: 'board',
+    name: 'CollabBoard',
+    kind: 'Building next',
+    line: 'A whiteboard you draw on together.',
+    stack: 'WebSockets, Canvas, Redis',
+  },
+];
+
+/** The order of the tour. */
+export const tour: Place[] = ['me', 'aero', 'trip', 'sky', 'kisan', 'note', 'board', 'resume', 'mail'];

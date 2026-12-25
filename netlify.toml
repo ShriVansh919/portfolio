@@ -1,0 +1,37 @@
+[build]
+command = "npm run build"
+publish = "dist"
+
+[build.environment]
+NODE_VERSION = "22"
+
+# These addresses change whenever the files do, so browsers may keep them for good.
+[[headers]]
+for = "/assets/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/room/*"
+[headers.values]
+Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+for = "/*"
+[headers.values]
+X-Content-Type-Options = "nosniff"
+Referrer-Policy = "strict-origin-when-cross-origin"
+X-Frame-Options = "DENY"
+Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# The address of the old resume page, which may be in old applications.
+[[redirects]]
+from = "/resume.html"
+to = "/resume/"
+status = 301
+
+# A wrong address still gets the room.
+[[redirects]]
+from = "/*"
+to = "/index.html"
+status = 404

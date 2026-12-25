@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{{name}}, full-stack and Flutter developer</title>
+    <meta
+      name="description"
+      content="Walk around the room of {{name}}, a full-stack and Flutter developer. Play with the projects, or go straight to the resume."
+    />
+    <link rel="canonical" href="https://shrivansh.shrivansh.workers.dev/" />
+    <meta name="theme-color" content="#e4b684" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{name}}, full-stack and Flutter developer" />
+    <meta property="og:description" content="Walk around my room and play with what I have built." />
+    <meta property="og:url" content="https://shrivansh.shrivansh.workers.dev/" />
+    <meta property="og:image" content="https://shrivansh.shrivansh.workers.dev/og.jpg" />
+    <meta property="og:image:alt" content="A cosy green room with a desk, a globe, a sleeping cat and a neon sign that says ship it" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="application/ld+json">
+      {{person}}
+    </script>
+  </head>
+  <body>
+    <img id="still" alt="" hidden />
+    <canvas id="world" aria-hidden="true"></canvas>
+    <header class="top">
+      <a class="name" href="/" data-home>{{name}}</a>
+      <nav aria-label="Main">
+        <a href="#work" data-open="work">All work</a>
+        <a href="/resume/" data-open="resume">Resume</a>
+        <a href="mailto:{{email}}" data-go="mail" class="hi">Say hi</a>
+        <span class="switches"></span>
+      </nav>
+    </header>
+    <main>
+      <section class="hello">
+        <h1>{{name}}</h1>
+        <p class="role">{{role}}</p>
+        <p>{{line}}</p>
+        <div class="acts">
+          <button class="btn hot" id="start" hidden>Show me around</button
+          ><a class="btn main" href="/resume/" data-open="resume">Just the resume</a>
+        </div>
+      </section>
+      <div id="work" class="sheet">{{page}}</div>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
