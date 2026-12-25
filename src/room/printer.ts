@@ -54,9 +54,9 @@ export function printer(r: Room): Stop {
     }
     line('Skills', L, 34, '#2a0d1c', 700);
     y += 38;
-    line(resume.skills[0]![1]!.split(', ').slice(0, 7).join(', '), L, 20, '#4a2a30');
+    line(resume.skills[0]![1]!, L, 20, '#4a2a30');
     y += 27;
-    line(resume.skills[0]![1]!.split(', ').slice(7).join(', '), L, 20, '#4a2a30');
+    line(resume.skills[1]![1]!, L, 20, '#4a2a30');
   });
   const paperMesh = r.w.meshes.map_sheet!,
     group = r.w.things.map_sheet!,

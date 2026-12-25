@@ -1,11 +1,14 @@
 // Prints /resume/ to public/shri-vansh-resume.pdf. Run it after changing src/resume.ts: npm run pdf
+// For applications: RESUME_PHONE="+91 ..." npm run pdf prints a copy with the number to private/, which git ignores.
 import { spawn } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createServer } from 'vite';
 
-const out = join(import.meta.dirname, '../public/shri-vansh-resume.pdf');
+const folder = join(import.meta.dirname, process.env.RESUME_PHONE ? '../private' : '../public');
+await mkdir(folder, { recursive: true });
+const out = join(folder, 'shri-vansh-resume.pdf');
 const server = await createServer({ root: join(import.meta.dirname, '..'), server: { host: '127.0.0.1', port: 4390 }, logLevel: 'error' });
 await server.listen();
 const profile = await mkdtemp(join(tmpdir(), 'resume-'));

@@ -9,7 +9,8 @@ import { resumeHTML } from './src/resume.ts';
 const words: Record<string, () => string> = {
   page: pageHTML,
   person,
-  resume: () => resumeHTML(1),
+  // The number is set only while scripts/pdf.mjs prints the private PDF, never in a build.
+  resume: () => resumeHTML(1, process.env.VITEST || process.argv.includes('build') ? '' : process.env.RESUME_PHONE),
   name: () => me.name,
   role: () => me.role,
   line: () => me.line,

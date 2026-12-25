@@ -15,7 +15,7 @@ npm run pdf      # prints the resume page to public/shri-vansh-resume.pdf (needs
 ## Change something
 
 - **Words, links, projects:** `src/content.ts`. A new project is one new entry in `projects`; it shows up under All work. To give it a spot in the room as well, add an `id` to `Place` and `tour`, a camera to `src/room/shots.ts` and its toy to `src/room/index.ts`.
-- **Resume:** `src/resume.ts`, then `npm run pdf`.
+- **Resume:** `src/resume.ts`, then `npm run pdf`. For a copy with a phone number that stays off the site: `RESUME_PHONE="+91 ..." npm run pdf`.
 - **Secrets:** `src/secrets.ts`.
 - **Room:** `model/`. Python scripts build it in Blender, bake five lights into three pictures, and write `public/room/`.
 

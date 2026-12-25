@@ -5,91 +5,95 @@ const live = (id: string) => projects.find((p) => p.id === id)!;
 export const resume = {
   title: 'Full-Stack Developer',
   summary:
-    'Third-year B.Tech Computer Science student seeking a 2026–27 software engineering internship. Ships working software: full-stack React, Next.js and Express web apps, a tested frontend and a Flutter mobile app.',
+    'Third-year B.Tech Computer Science student looking for a 2026–27 software engineering internship. I build, test and deploy full-stack web apps and Android apps. Every project below is live, with its code on GitHub.',
+  /** The room's printer shows the first two rows. */
   skills: [
-    [
-      'Comfortable with',
-      'JavaScript, TypeScript, React, HTML5 and CSS3, Node.js, Express, REST APIs, Flutter and Dart, Git and GitHub, Linux',
-    ],
-    [
-      'Used in projects',
-      'Next.js, Three.js, MongoDB, SQLite, Tailwind CSS, Vite, Zod, Cloudflare Workers, TanStack Query, Radix UI, JWT auth, Firebase, Bootstrap, Playwright, Vitest, Open-Meteo API, Gemini API',
-    ],
-    ['Learning now', 'PostgreSQL, Prisma, Redis, BullMQ, WebSockets, Docker, GitHub Actions, Java and DSA, Python'],
+    ['Languages', 'TypeScript, JavaScript, Java, Dart, HTML, CSS'],
+    ['Web and mobile', 'React, Next.js, Tailwind CSS, Three.js, TanStack Query, Radix UI, Vite, Flutter, Provider'],
+    ['Backend', 'Node.js, Express, REST APIs, server-sent events, Zod, LLM APIs (Gemini)'],
+    ['Databases', 'MongoDB, SQLite, Firebase'],
+    ['Testing and tools', 'Vitest, Supertest, Flutter tests, Git, GitHub, Linux, Cloudflare Workers, Render'],
+    ['Problem solving', '85+ LeetCode problems solved in Java'],
+    ['Learning now', 'PostgreSQL, Redis, Docker, Python'],
   ],
   projects: [
     {
       name: 'AeroLink',
-      what: 'Link shortener with live clicks',
-      stack: 'React, TypeScript, Tailwind CSS, Express, MongoDB',
+      what: 'Real-time link shortener',
+      stack: 'React 19, TypeScript, Tailwind CSS, Node.js, Express 5, MongoDB',
       year: '2026',
       site: live('aero').site,
       code: live('aero').code,
       points: [
-        'Clicks appear the moment they happen: the server watches MongoDB through a change stream and sends each click to the right open page with server-sent events.',
-        'Recording a click is one atomic update, and clicks are kept per hour inside the link.',
-        'No sign-up. A visitor is a random key in an HttpOnly cookie and only its hash is stored. No IP addresses are stored.',
-        'Server tests run against a real, temporary MongoDB.',
+        'Built a link shortener whose dashboard shows every click as it happens, using MongoDB change streams and server-sent events.',
+        'Made click counting one atomic database update with hourly totals, so visits that arrive together are all counted.',
+        'Secured the API with strict input validation, rate limits and hashed visitor keys in HttpOnly cookies. No IP addresses are stored.',
+        'Wrote 15 server tests that run against a real MongoDB replica set, covering redirects, ownership and live updates.',
       ],
     },
     {
       name: 'TripIntel',
       what: 'AI trip planner',
-      stack: 'Next.js 16, React 19, TypeScript, Three.js, Zod, Cloudflare Workers',
+      stack: 'Next.js 16, React 19, TypeScript, Three.js, Zod, Gemini, Cloudflare Workers',
       year: '2026',
       site: live('trip').site,
       code: live('trip').code,
       points: [
-        'Turns a sentence into a trip on a 3D globe: days with real sights, train times from open timetables, and a cost to compare with your budget.',
-        'The AI only picks cities and nights. Plain, tested code checks them against map data and works out the days, rides and costs.',
-        'Web findings with a number their source does not contain are dropped. Shared trips travel inside the link, so no trip is stored on a server.',
+        'Built a planner that turns one sentence into a costed daily plan on a 3D globe, from 26,000+ places and 57,000+ sights.',
+        'Limited the AI to picking cities and nights. Tested code validates its answer, then works out the days, rides and budget.',
+        'Guarded against made-up facts by dropping any web finding with a number that its source does not contain.',
+        'Deployed it on Cloudflare Workers with 59 automated tests, share links and offline access to opened trips.',
       ],
     },
     {
-      name: 'SkyCast',
-      what: 'Weather app',
-      stack: 'React 18, TypeScript, Tailwind CSS, TanStack Query, Radix UI',
-      year: '2025',
-      site: live('sky').site,
-      code: live('sky').code,
+      name: '3D Portfolio',
+      what: 'Interactive room in the browser',
+      stack: 'Three.js, TypeScript, GLSL, Vite, Blender',
+      year: '2026',
+      site: me.site,
+      code: 'https://github.com/ShriVansh919/portfolio',
       points: [
-        'Current, hourly and 7-day forecasts from Open-Meteo, with cached API calls and accessible Radix components.',
-        'Covered by a Playwright and Vitest suite.',
+        'Built a 3D room where each project is an object to play with, lit from noon to midnight by custom shaders.',
+        'Kept it usable for everyone: a plain page appears without WebGL, and reduced motion is respected.',
       ],
     },
     {
       name: 'Kisan Bazaar',
-      what: 'Android app for farm produce',
+      what: 'Offline-first Android marketplace',
       stack: 'Flutter, Dart, Provider, SharedPreferences, Material 3',
-      year: '2025',
+      year: '2026',
       site: live('kisan').site,
       code: live('kisan').code,
       points: [
-        'Works offline: 26 products in 5 categories ship inside the app, with live cart totals and order history.',
-        'Validated sign-in that remembers the session. Passes flutter analyze, widget tests and unit tests.',
+        'Built a farm produce app that works without a signal: product search, a cart with stock limits, order history and saved sign-in.',
+        'Released it as an installable APK, with unit and widget tests for the product data, cart and start screen.',
       ],
     },
     {
-      name: 'EPUB to Audiobook',
-      what: 'Personal tool, not published',
-      stack: 'Python, DeepSeek R1, Qwen3-TTS',
-      year: '2025 to now',
-      points: ['Two-model pipeline that turns books into speech, tuned for two graphics cards with little memory.'],
+      name: 'SkyCast',
+      what: 'Weather dashboard',
+      stack: 'React 18, TypeScript, Tailwind CSS, TanStack Query, Radix UI',
+      year: '2025',
+      site: live('sky').site,
+      code: live('sky').code,
+      points: ['Built a responsive dashboard with city search and current, hourly and 7-day forecasts, caching Open-Meteo API calls.'],
     },
   ] as { name: string; what: string; stack: string; year: string; site?: string; code?: string; points: string[] }[],
   school: { name: 'GLA University, Mathura', what: 'B.Tech, Computer Science and Engineering', year: '2024 to 2028 (expected)' },
 };
 
-const short = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+const short = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const a = (u: string) => `<a href="${u}">${short(u)}</a>`;
 
-export const resumeHTML = (level: 1 | 2 = 1) => {
+/** The phone number is only for the private PDF (see scripts/pdf.mjs). The site never passes one. */
+export const resumeHTML = (level: 1 | 2 = 1, phone = '') => {
   const h = level,
     s = h + 1,
     t = h + 2;
   return `<header><h${h}>${me.name}</h${h}><p class="role">${resume.title}</p>
-<p class="contact"><span>${me.city}</span><a href="mailto:${me.email}">${me.email}</a>${a(me.github)}</p></header>
+<p class="contact"><span>${me.city}</span>${phone && `<span>${phone}</span>`}<a href="mailto:${me.email}">${me.email}</a>${[me.site, me.github, me.linkedin, me.leetcode].map(a).join('')}</p></header>
 <p class="summary">${resume.summary}</p>
+<section><h${s}>Skills</h${s}><dl>${resume.skills.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
 <section><h${s}>Projects</h${s}>${resume.projects
     .map(
       (p) =>
@@ -103,6 +107,5 @@ export const resumeHTML = (level: 1 | 2 = 1) => {
         }</article>`,
     )
     .join('')}</section>
-<section><h${s}>Skills</h${s}><dl>${resume.skills.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>
 <section><h${s}>Education</h${s}><article><h${t}>${resume.school.name}</h${t}><p class="year">${resume.school.year}</p><p class="stack">${resume.school.what}</p></article></section>`;
 };

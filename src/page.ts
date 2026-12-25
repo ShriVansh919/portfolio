@@ -10,7 +10,7 @@ export const pageHTML = () => `
 <section><h2>Work</h2><ul class="rows">${projects.map(row).join('')}</ul></section>
 <section><h2>Building next</h2><ul class="rows">${next.map(row).join('')}</ul></section>
 <section class="plain"><h2>About me</h2><p>${me.about}</p><p>I use ${me.skills}. I am going deeper in ${me.learning}.</p></section>
-<section class="plain"><h2>Say hi</h2><p><a href="mailto:${me.email}">${me.email}</a></p><p><a href="${me.github}" target="_blank" rel="noopener">GitHub</a> <a href="/resume/">Resume</a></p></section>`;
+<section class="plain"><h2>Say hi</h2><p><a href="mailto:${me.email}">${me.email}</a></p><p><a href="${me.github}" target="_blank" rel="noopener">GitHub</a> <a href="${me.linkedin}" target="_blank" rel="noopener">LinkedIn</a> <a href="/resume/">Resume</a></p></section>`;
 
 export const person = () =>
   JSON.stringify({
@@ -20,7 +20,7 @@ export const person = () =>
     jobTitle: me.role,
     email: me.email,
     url: 'https://shrivansh.shrivansh.workers.dev/',
-    sameAs: [me.github],
+    sameAs: [me.github, me.linkedin, me.leetcode],
     address: { '@type': 'PostalAddress', addressLocality: 'Kanpur', addressCountry: 'IN' },
     affiliation: { '@type': 'CollegeOrUniversity', name: 'GLA University' },
   });
