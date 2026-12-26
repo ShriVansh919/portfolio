@@ -86,9 +86,18 @@ export const resume = {
       year: '2026',
       site: live('sky').site,
       code: live('sky').code,
-      points: ['Built a 3D watch, modelled and shaded in code, whose hand turns through a 7-day forecast. Works offline, with 32 automated tests.'],
+      points: [
+        'Built a 3D watch, modelled and shaded in code, whose hand turns through a 7-day forecast. Works offline, with 32 automated tests.',
+      ],
     },
   ] as { name: string; what: string; stack: string; year: string; site?: string; code?: string; points: string[] }[],
+  /** The certificate says training, not internship, so the resume does too. */
+  training: {
+    name: 'Beta-Labs',
+    what: 'Flutter Hybrid Mobile App Development',
+    detail: '90-hour training with certificate',
+    year: 'June to July 2026',
+  },
   school: { name: 'GLA University, Mathura', what: 'B.Tech, Computer Science and Engineering', year: '2024 to 2028 (expected)' },
 };
 
@@ -117,5 +126,5 @@ export const resumeHTML = (level: 1 | 2 = 1, phone = '') => {
         }</article>`,
     )
     .join('')}</section>
-<section><h${s}>Education</h${s}><article><h${t}>${resume.school.name}</h${t}><p class="year">${resume.school.year}</p><p class="stack">${resume.school.what}</p></article></section>`;
+<section><h${s}>Education and training</h${s}><article><h${t}>${resume.school.name} <span>${resume.school.what}</span></h${t}><p class="year">${resume.school.year}</p></article><article><h${t}>${resume.training.name} <span>${resume.training.what}, ${resume.training.detail}</span></h${t}><p class="year">${resume.training.year}</p></article></section>`;
 };
