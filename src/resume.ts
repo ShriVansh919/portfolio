@@ -9,10 +9,10 @@ export const resume = {
   /** The room's printer shows the first two rows. */
   skills: [
     ['Languages', 'TypeScript, JavaScript, Java, Dart, HTML, CSS'],
-    ['Web and mobile', 'React, Next.js, Tailwind CSS, Three.js, TanStack Query, Radix UI, Vite, Flutter, Provider'],
-    ['Backend', 'Node.js, Express, REST APIs, server-sent events, Zod, LLM APIs (Gemini)'],
+    ['Web and mobile', 'React, Next.js, Tailwind CSS, Three.js, WebGL, TanStack Query, Radix UI, Vite, Flutter, Provider'],
+    ['Backend', 'Node.js, Express, REST APIs, WebSockets, server-sent events, Zod, LLM APIs (Gemini)'],
     ['Databases', 'MongoDB, SQLite, Firebase'],
-    ['Testing and tools', 'Vitest, Supertest, Flutter tests, Git, GitHub, Linux, Cloudflare Workers, Render'],
+    ['Testing and tools', 'Vitest, Supertest, Flutter tests, Git, GitHub, Linux, Cloudflare Workers and Durable Objects, Render'],
     ['Problem solving', '85+ LeetCode problems solved in Java'],
     ['Learning now', 'PostgreSQL, Redis, Docker, Python'],
   ],
@@ -26,8 +26,7 @@ export const resume = {
       code: live('aero').code,
       points: [
         'Built a link shortener whose dashboard shows every click as it happens, using MongoDB change streams and server-sent events.',
-        'Made click counting one atomic database update with hourly totals, so visits that arrive together are all counted.',
-        'Secured the API with strict input validation, rate limits and hashed visitor keys in HttpOnly cookies. No IP addresses are stored.',
+        'Made click counting one atomic database update, and secured the API with strict validation, rate limits and hashed visitor keys.',
         'Wrote 15 server tests that run against a real MongoDB replica set, covering redirects, ownership and live updates.',
       ],
     },
@@ -46,6 +45,19 @@ export const resume = {
       ],
     },
     {
+      name: 'CollabBoard',
+      what: 'Real-time whiteboard with drawing games',
+      stack: 'TypeScript, WebSockets, Cloudflare Durable Objects, SQLite, WebGL 2, Vitest',
+      year: '2026',
+      site: live('board').site,
+      code: live('board').code,
+      points: [
+        'Built a shared whiteboard where lines reach other screens as they are drawn. Each board runs on its own SQLite-backed Durable Object.',
+        'Designed three idempotent operations, so work done offline is resent safely and undo and full replay come from the same data.',
+        'Wrote a WebGL shader that stacks up to six sheets and mixes their inks, and 45 tests for the server, game rules and scoring.',
+      ],
+    },
+    {
       name: '3D Portfolio',
       what: 'Interactive room in the browser',
       stack: 'Three.js, TypeScript, GLSL, Vite, Blender',
@@ -53,8 +65,7 @@ export const resume = {
       site: me.site,
       code: 'https://github.com/ShriVansh919/portfolio',
       points: [
-        'Built a 3D room where each project is an object to play with, lit from noon to midnight by custom shaders.',
-        'Kept it usable for everyone: a plain page appears without WebGL, and reduced motion is respected.',
+        'Built a 3D room where each project is an object to play with, lit by custom shaders, with a plain page for browsers without WebGL.',
       ],
     },
     {
@@ -65,8 +76,7 @@ export const resume = {
       site: live('kisan').site,
       code: live('kisan').code,
       points: [
-        'Built a farm produce app that works without a signal: product search, a cart with stock limits, order history and saved sign-in.',
-        'Released it as an installable APK, with unit and widget tests for the product data, cart and start screen.',
+        'Built a farm produce app that works without a signal, with a cart and order history. Released as an APK, with unit and widget tests.',
       ],
     },
     {

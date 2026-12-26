@@ -167,8 +167,8 @@
 @media print {
   .alone {
     background: none;
-    font-size: 9.1pt;
-    line-height: 1.36;
+    font-size: 9pt;
+    line-height: 1.31;
   }
   .alone > nav {
     display: none;
@@ -176,7 +176,7 @@
   .alone > .resume {
     max-width: none;
     margin: 0;
-    padding: 12mm 14mm 9mm;
+    padding: 9mm 14mm 7mm;
     border-radius: 0;
     box-shadow: none;
     background: none;
@@ -197,14 +197,14 @@
     max-width: none;
   }
   .resume section {
-    margin-top: 11pt;
+    margin-top: 8.5pt;
   }
   .resume section > h2 {
     font-size: 13pt;
-    margin-bottom: 5pt;
+    margin-bottom: 4pt;
   }
   .resume article {
-    margin-bottom: 7.5pt;
+    margin-bottom: 5.5pt;
     break-inside: avoid;
   }
   .resume article h3 {
@@ -220,7 +220,7 @@
     margin-top: 1.5pt;
   }
   .resume dl > div {
-    margin-top: 3pt;
+    margin-top: 2pt;
     grid-template-columns: 8.6em 1fr;
   }
 }

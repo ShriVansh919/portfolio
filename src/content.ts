@@ -50,6 +50,15 @@ export const projects: Project[] = [
     code: 'https://github.com/ShriVansh919/tripintel',
   },
   {
+    id: 'board',
+    name: 'CollabBoard',
+    kind: 'Live whiteboard',
+    line: 'Draw together on clear sheets whose inks mix, or play drawing games on them.',
+    stack: 'TypeScript, WebGL, WebSockets, Cloudflare Durable Objects, SQLite',
+    site: 'https://collabboard.shrivansh.workers.dev/',
+    code: 'https://github.com/ShriVansh919/collabboard',
+  },
+  {
     id: 'sky',
     name: 'SkyCast',
     kind: 'Weather',
@@ -76,13 +85,6 @@ export const next: Project[] = [
     kind: 'Building next',
     line: 'Notes that several people can write at once.',
     stack: 'Next.js, WebSockets, Redis, PostgreSQL',
-  },
-  {
-    id: 'board',
-    name: 'CollabBoard',
-    kind: 'Building next',
-    line: 'A whiteboard you draw on together.',
-    stack: 'WebSockets, Canvas, Redis',
   },
 ];
 
