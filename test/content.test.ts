@@ -23,9 +23,9 @@ describe('content', () => {
       for (const u of urls) expect(new URL(u).protocol, p.name).toBe('https:');
     }
   });
-  it('does not call planned projects finished', () => {
+  it('does not call unfinished projects finished', () => {
     for (const p of next) {
-      expect(p.site).toBeUndefined();
+      if (p.site) expect(p.kind).toMatch(/preview/i);
       expect(resume).not.toContain(p.name);
     }
   });

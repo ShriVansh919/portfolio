@@ -82,9 +82,11 @@ export const next: Project[] = [
   {
     id: 'note',
     name: 'SyncNote',
-    kind: 'Building next',
-    line: 'Notes that several people can write at once.',
-    stack: 'Next.js, WebSockets, Redis, PostgreSQL',
+    kind: 'Design preview',
+    line: 'A calm page to write on. The design is ready to try, and writing together comes next.',
+    stack: 'JavaScript, WebGL, Cloudflare Workers',
+    site: 'https://syncnote.shrivansh.workers.dev/',
+    code: 'https://github.com/ShriVansh919/syncnote',
   },
 ];
 
