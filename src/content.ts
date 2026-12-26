@@ -62,9 +62,9 @@ export const projects: Project[] = [
     id: 'sky',
     name: 'SkyCast',
     kind: 'Weather',
-    line: 'Now, the next hours and the week ahead, for any city.',
-    stack: 'React, TypeScript, Tailwind CSS, TanStack Query',
-    site: 'https://shrivansh-skycast.netlify.app/',
+    line: 'The weather on a gold watch. Turn the hand to see any hour of the week.',
+    stack: 'TypeScript, Three.js, WebGL, Cloudflare Workers',
+    site: 'https://skycast.shrivansh.workers.dev/',
     code: 'https://github.com/ShriVansh919/Weather',
   },
   {

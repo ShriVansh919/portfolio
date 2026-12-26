@@ -9,7 +9,7 @@ export const resume = {
   /** The room's printer shows the first two rows. */
   skills: [
     ['Languages', 'TypeScript, JavaScript, Java, Dart, HTML, CSS'],
-    ['Web and mobile', 'React, Next.js, Tailwind CSS, Three.js, WebGL, TanStack Query, Radix UI, Vite, Flutter, Provider'],
+    ['Web and mobile', 'React, Next.js, Tailwind CSS, Three.js, WebGL, GLSL, Vite, Flutter, Provider'],
     ['Backend', 'Node.js, Express, REST APIs, WebSockets, server-sent events, Zod, LLM APIs (Gemini)'],
     ['Databases', 'MongoDB, SQLite, Firebase'],
     ['Testing and tools', 'Vitest, Supertest, Flutter tests, Git, GitHub, Linux, Cloudflare Workers and Durable Objects, Render'],
@@ -81,12 +81,12 @@ export const resume = {
     },
     {
       name: 'SkyCast',
-      what: 'Weather dashboard',
-      stack: 'React 18, TypeScript, Tailwind CSS, TanStack Query, Radix UI',
-      year: '2025',
+      what: 'Weather on a 3D watch',
+      stack: 'Three.js, TypeScript, GLSL, Vite, Cloudflare Workers, Vitest',
+      year: '2026',
       site: live('sky').site,
       code: live('sky').code,
-      points: ['Built a responsive dashboard with city search and current, hourly and 7-day forecasts, caching Open-Meteo API calls.'],
+      points: ['Built a 3D watch, modelled and shaded in code, whose hand turns through a 7-day forecast. Works offline, with 32 automated tests.'],
     },
   ] as { name: string; what: string; stack: string; year: string; site?: string; code?: string; points: string[] }[],
   school: { name: 'GLA University, Mathura', what: 'B.Tech, Computer Science and Engineering', year: '2024 to 2028 (expected)' },
